@@ -3,686 +3,496 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LabReserve - Gestão Avançada de Espaços</title>
-    
-    <!-- Google Fonts para um visual Premium -->
+    <title>LabReserve Pro - Super Mario Edition</title>
+    <!-- Importação de fonte Pixel Art para o estilo Retro -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Ícones via FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para os ícones retro táteis -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- CSS Avançado e Minimalista (Estilo SaaS Moderno) -->
     <style>
         :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --primary: #4f46e5;
-            --primary-light: #eeebff;
-            --primary-hover: #3730a3;
-            --border: #e2e8f0;
-            --error: #ef4444;
-            --error-light: #fee2e2;
-            --success: #10b981;
-            --tab-bg: #f1f5f9;
-            --radius-lg: 16px;
-            --radius-md: 12px;
-            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-            --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #0b0f19;
-            --card-bg: #151b2c;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #818cf8;
-            --primary-light: #1e2443;
-            --primary-hover: #6366f1;
-            --border: #242f47;
-            --error: #f87171;
-            --error-light: #451a1a;
-            --tab-bg: #1e2638;
+            --mario-sky: #5c94fc;
+            --mario-brick: #b84418;
+            --mario-brick-dark: #802c0c;
+            --mario-grass: #00a800;
+            --mario-pipe: #00a800;
+            --mario-coin: #ffc018;
+            --text-light: #ffffff;
+            --text-dark: #000000;
+            --pixel-font: 'Press Start 2P', cursive;
+            --clean-font: 'Space Grotesk', sans-serif;
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
+            background-color: var(--mario-sky);
+            font-family: var(--clean-font);
+            color: var(--text-light);
+            padding-bottom: 50px;
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 1100px;
+        /* Topbar simulando o HUD do jogo */
+        .hud-header {
+            background-color: #000000;
+            padding: 15px;
+            border-bottom: 4px solid #ffffff;
+            text-align: center;
+        }
+
+        .hud-container {
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 24px;
-        }
-
-        /* Navbar Elevada */
-        .navbar {
-            background-color: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        [data-theme="dark"] .navbar {
-            background-color: rgba(21, 27, 44, 0.8);
-        }
-
-        .nav-container {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 16px 24px;
-            max-width: 1100px;
-            margin: 0 auto;
+            flex-wrap: wrap;
+            font-family: var(--pixel-font);
+            font-size: 10px;
+            letter-spacing: 1px;
+            line-height: 2;
         }
 
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-main);
-            text-decoration: none;
+        .hud-item span {
+            color: var(--mario-coin);
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Título Principal */
+        .game-title {
+            text-align: center;
+            margin: 30px auto 10px auto;
+            font-family: var(--pixel-font);
+            font-size: 22px;
+            text-shadow: 3px 3px 0px var(--mario-brick-dark);
+            color: #ffffff;
+        }
+
+        .game-subtitle {
+            text-align: center;
+            color: #ffffff;
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Container Principal */
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sistema de Abas (Menu de Fases) */
+        .tabs-menu {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-button {
+            background-color: var(--mario-brick);
+            color: var(--text-light);
+            border: 3px solid #ffffff;
+            box-shadow: 4px 4px 0px var(--mario-brick-dark);
+            padding: 12px 18px;
+            font-family: var(--pixel-font);
+            font-size: 9px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .tab-button:hover {
+            background-color: var(--mario-brick-dark);
+            transform: translateY(-2px);
+        }
+
+        .tab-button.active {
+            background-color: var(--mario-coin);
+            color: var(--text-dark);
+            box-shadow: 4px 4px 0px #b88400;
+        }
+
+        /* Controle das telas SPA */
+        .game-stage {
+            display: none;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            border: 4px solid #000000;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+            padding: 25px;
+            border-radius: 4px;
+        }
+
+        .game-stage.active {
+            display: block;
+        }
+
+        .stage-title {
+            font-family: var(--pixel-font);
+            font-size: 13px;
+            color: var(--mario-brick);
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #ccc;
+            padding-bottom: 10px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .logo i {
-            color: var(--primary);
-            background: var(--primary-light);
-            padding: 8px;
-            border-radius: 10px;
-        }
-
-        .btn-toggle {
-            background: var(--tab-bg);
-            border: 1px solid var(--border);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-toggle:hover {
-            transform: scale(1.05);
-        }
-
-        /* Header / Hero */
-        .hero {
-            text-align: center;
-            padding: 40px 0;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 8px;
-            background: linear-gradient(to right, var(--primary), #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
-
-        /* Abas Estilizadas Estilo Navegação iOS/SaaS */
-        .tabs-container {
-            display: flex;
-            background-color: var(--tab-bg);
-            padding: 6px;
-            border-radius: var(--radius-md);
-            margin-bottom: 32px;
-            gap: 4px;
-            border: 1px solid var(--border);
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 12px 24px;
-            background: none;
-            border: none;
-            border-radius: calc(var(--radius-md) - 4px);
-            cursor: pointer;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .tab-btn:hover {
-            color: var(--text-main);
-        }
-
-        .tab-btn.active {
-            background-color: var(--card-bg);
-            color: var(--primary);
-            box-shadow: var(--shadow);
-        }
-
-        /* Container de Conteúdo */
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.4s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        /* Cards Neomórficos/Modernos */
-        .salas-grid {
+        /* CARD DE AMBIENTES (Mundo 1) */
+        .grid-ambientes {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
         }
 
-        .sala-item {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 32px 24px;
-            text-align: center;
-            box-shadow: var(--shadow);
+        .brick-card {
+            background-color: #fce4a0;
+            border: 3px solid #000000;
+            border-radius: 4px;
+            padding: 20px;
             position: relative;
-            overflow: hidden;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
         }
 
-        .sala-item:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--primary);
+        .brick-card::before {
+            content: "?";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-family: var(--pixel-font);
+            font-size: 24px;
+            color: rgba(0,0,0,0.1);
         }
 
-        .sala-icon {
-            font-size: 2rem;
-            color: var(--primary);
-            background: var(--primary-light);
-            width: 64px;
-            height: 64px;
-            line-height: 64px;
-            border-radius: 50%;
-            margin: 0 auto 20px auto;
-            display: block;
+        .brick-card h4 {
+            font-family: var(--pixel-font);
+            font-size: 10px;
+            margin-bottom: 10px;
+            color: var(--mario-brick-dark);
         }
 
-        .sala-item h3 {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 8px;
+        .brick-card p {
+            font-size: 14px;
+            color: #444;
+            margin-bottom: 15px;
         }
 
-        .cap-tag {
+        .badge-capacity {
             display: inline-block;
-            background-color: var(--tab-bg);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 16px;
+            background-color: var(--mario-pipe);
+            color: white;
+            font-family: var(--pixel-font);
+            font-size: 7px;
+            padding: 4px 8px;
+            border-radius: 2px;
         }
 
-        .sala-item p small {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            display: block;
-        }
-
-        /* Formulários Elegantes */
-        .form-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 32px;
-            box-shadow: var(--shadow);
-            max-width: 650px;
-            margin: 0 auto;
-        }
-
+        /* FORMULÁRIO (Mundo 2) */
         .form-group {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 20px;
-            width: 100%;
+            margin-bottom: 15px;
         }
 
-        .form-row {
-            display: flex;
-            gap: 16px;
-        }
-
-        label {
+        .form-group label {
+            display: block;
+            font-weight: bold;
             margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 14px;
+            text-transform: uppercase;
         }
 
-        input, select {
-            padding: 12px 16px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-size: 1rem;
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 3px solid #000000;
+            border-radius: 4px;
+            font-size: 15px;
+            font-family: var(--clean-font);
+        }
+
+        .form-input:focus {
             outline: none;
-        }
-
-        input:focus, select:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px var(--primary-light);
-        }
-
-        .error-msg {
-            color: var(--error);
-            font-size: 0.8rem;
-            margin-top: 6px;
-            font-weight: 600;
-            min-height: 16px;
+            border-color: var(--mario-sky);
         }
 
         .btn-submit {
-            background-color: var(--primary);
-            color: white;
-            padding: 14px 24px;
-            border: none;
-            border-radius: var(--radius-md);
-            font-size: 1rem;
-            cursor: pointer;
-            font-weight: 700;
             width: 100%;
+            background-color: var(--mario-grass);
+            color: white;
+            font-family: var(--pixel-font);
+            font-size: 11px;
+            padding: 15px;
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #006400;
+            cursor: pointer;
+            text-transform: uppercase;
             margin-top: 10px;
-            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
         }
 
         .btn-submit:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-1px);
+            background-color: #008800;
         }
 
-        /* Lista de Cronograma Avançada */
-        .cronograma-container {
-            max-width: 750px;
-            margin: 0 auto;
-        }
-
+        /* CRONOGRAMA / LISTA (Mundo 3) */
         .reserva-item {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            padding: 20px;
-            border-radius: var(--radius-md);
-            margin-bottom: 16px;
+            background: #eef2f7;
+            border-left: 6px solid var(--mario-sky);
+            border-top: 2px solid #000;
+            border-right: 2px solid #000;
+            border-bottom: 2px solid #000;
+            padding: 15px;
+            margin-bottom: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: var(--shadow);
+            border-radius: 0 4px 4px 0;
         }
 
-        .reserva-item:hover {
-            border-color: var(--primary);
-        }
-
-        .reserva-info h4 {
-            font-size: 1.1rem;
-            font-weight: 700;
+        .reserva-info h5 {
+            font-size: 16px;
+            font-weight: bold;
             margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .reserva-info p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-top: 4px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .reserva-info p span {
+            background-color: #ddd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
         }
 
         .btn-delete {
-            background: var(--error-light);
-            border: none;
-            color: var(--error);
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
+            background-color: #e74c3c;
+            color: white;
+            border: 2px solid #000;
+            padding: 8px 12px;
             cursor: pointer;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-radius: 4px;
+            transition: background 0.2s;
         }
 
         .btn-delete:hover {
-            background-color: var(--error);
-            color: white;
-            transform: scale(1.05);
+            background-color: #c0392b;
         }
 
-        .footer {
+        .empty-message {
             text-align: center;
-            padding: 32px;
-            margin-top: 64px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border);
-        }
-
-        /* Animação suave de entrada */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 768px) {
-            .form-row { flex-direction: column; gap: 0; }
-            .tabs-container { flex-direction: column; padding: 8px; }
-            .hero h1 { font-size: 2rem; }
+            padding: 30px;
+            color: #777;
+            font-style: italic;
         }
     </style>
 </head>
 <body>
 
-    <!-- Topbar Elevada -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <i class="fa-solid fa-layer-group"></i> LabReserve
-            </a>
-            <button id="dark-mode-toggle" class="btn-toggle" title="Alternar tema">
-                <i class="fa-solid fa-moon"></i>
-            </button>
+    <!-- HUD SUPER MARIO -->
+    <header class="hud-header">
+        <div class="hud-container">
+            <div class="hud-item">MARIO<span id="hud-user">DOCENTE_PRO</span></div>
+            <div class="hud-item">RESERVAS<span id="hud-count">x 00</span></div>
+            <div class="hud-item">WORLD<span>LAB-III</span></div>
+            <div class="hud-item">TIME<span id="hud-time">10:00</span></div>
         </div>
-    </nav>
+    </header>
 
-    <main class="container">
-        <header class="hero">
-            <h1>Ambientes Escolares</h1>
-            <p>Agendamento simplificado e inteligente para o corpo docente.</p>
-        </header>
+    <h1 class="game-title">LABRESERVE PRO</h1>
+    <p class="game-subtitle">Fase 2: Gestão Modular de Ambientes</p>
 
-        <!-- Navegação por Abas Premium -->
-        <div class="tabs-container">
-            <button class="tab-btn active" onclick="alternarAba('aba-laboratorios', this)">
-                <i class="fa-solid fa-grip"></i> Espaços
-            </button>
-            <button class="tab-btn" onclick="alternarAba('aba-formulario', this)">
-                <i class="fa-solid fa-calendar-plus"></i> Reservar
-            </button>
-            <button class="tab-btn" onclick="alternarAba('aba-cronograma', this)">
-                <i class="fa-solid fa-table-list"></i> Cronograma
-            </button>
-        </div>
+    <main class="main-container">
+        
+        <!-- MENU DE NAVEGAÇÃO DE ABAS (SPA) -->
+        <nav class="tabs-menu">
+            <button class="tab-button active" onclick="switchStage('ambientes')">MUNDO 1: MAPA</button>
+            <button class="tab-button" onclick="switchStage('agendar')">MUNDO 2: AGENDAR</button>
+            <button class="tab-button" onclick="switchStage('cronograma')">MUNDO 3: SAVE GAME</button>
+        </nav>
 
-        <!-- ABA 1: AMBIENTES -->
-        <div id="aba-laboratorios" class="tab-content active">
-            <div class="salas-grid">
-                <div class="sala-item">
-                    <span class="sala-icon"><i class="fa-solid fa-desktop"></i></span>
-                    <h3>Informática 1</h3>
-                    <span class="cap-tag">40 Alunos</span>
-                    <p><small>Máquinas atualizadas, conexão de alta velocidade e projetor 4K.</small></p>
+        <!-- MUNDO 1: VITRINE DE AMBIENTES -->
+        <section id="stage-ambientes" class="game-stage active">
+            <h3 class="stage-title"><i class="fa-solid fa-map"></i> Seleção de Ambientes Disponíveis</h3>
+            <div class="grid-ambientes">
+                <div class="brick-card">
+                    <h4>LAB INFOMÁTICA 1</h4>
+                    <p>Ambiente equipado com 30 computadores e projetor HD.</p>
+                    <span class="badge-capacity">CAPACIDADE: 30 PLYRS</span>
                 </div>
-                <div class="sala-item">
-                    <span class="sala-icon"><i class="fa-solid fa-laptop"></i></span>
-                    <h3>Informática 2</h3>
-                    <span class="cap-tag">30 Alunos</span>
-                    <p><small>Infraestrutura pronta para notebooks corporativos e oficinas de robótica.</small></p>
+                <div class="brick-card">
+                    <h4>LAB INFOMÁTICA 2</h4>
+                    <p>Ambiente focado em desenvolvimento de jogos e robótica.</p>
+                    <span class="badge-capacity">CAPACIDADE: 25 PLYRS</span>
                 </div>
-                <div class="sala-item">
-                    <span class="sala-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
-                    <h3>Auditório Escolar</h3>
-                    <span class="cap-tag">120 Pessoas</span>
-                    <p><small>Sistema de som embutido, isolamento acústico e poltronas confortáveis.</small></p>
+                <div class="brick-card">
+                    <h4>AUDITÓRIO  PRINCIPAL</h4>
+                    <p>Espaço amplo para palestras, workshops e bancas examinadoras.</p>
+                    <span class="badge-capacity">CAPACIDADE: 80 PLYRS</span>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ABA 2: FORMULÁRIO -->
-        <div id="aba-formulario" class="tab-content">
-            <div class="form-card">
-                <h2 style="margin-bottom: 24px; font-weight: 700;">Reservar um Espaço</h2>
-                <form id="form-reserva" novalidate>
-                    <div class="form-group">
-                        <label for="nome">Professor Responsável</label>
-                        <input type="text" id="nome" required placeholder="Ex: Prof. Dr. Carlos">
-                        <span class="error-msg" id="erro-nome"></span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="sala">Selecione o Local</label>
-                        <select id="sala" required>
-                            <option value="">-- Escolha o ambiente --</option>
-                            <option value="Laboratório de Informática 1">Laboratório de Informática 1</option>
-                            <option value="Laboratório de Informática 2">Laboratório de Informática 2</option>
-                            <option value="Auditório Escolar">Auditório Escolar</option>
-                        </select>
-                        <span class="error-msg" id="erro-sala"></span>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="data">Data</label>
-                            <input type="date" id="data" required>
-                            <span class="error-msg" id="erro-data"></span>
-                        </div>
-                        <div class="form-group">
-                            <label for="inicio">Início</label>
-                            <input type="time" id="inicio" required>
-                            <span class="error-msg" id="erro-inicio"></span>
-                        </div>
-                        <div class="form-group">
-                            <label for="fim">Término</label>
-                            <input type="time" id="fim" required>
-                            <span class="error-msg" id="erro-fim"></span>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn-submit">Confirmar Agendamento</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- ABA 3: CRONOGRAMA -->
-        <div id="aba-cronograma" class="tab-content">
-            <div class="cronograma-container">
-                <h2 style="margin-bottom: 24px; font-weight: 700;">Próximas Ocupações</h2>
-                <div id="lista-reservas">
-                    <!-- Gerado de forma dinâmica -->
+        <!-- MUNDO 2: FORMULÁRIO DE CADASTRO -->
+        <section id="stage-agendar" class="game-stage">
+            <h3 class="stage-title"><i class="fa-solid fa-gamepad"></i> Registrar Novo Power-up (Reserva)</h3>
+            <form id="form-reserva" onsubmit="salvarReserva(event)">
+                <div class="form-group">
+                    <label for="professor">Nome do Player (Professor):</label>
+                    <input type="text" id="professor" class="form-input" placeholder="Ex: Prof. Alvo" required>
                 </div>
+                <div class="form-group">
+                    <label for="ambiente">Selecionar o Castelo (Ambiente):</label>
+                    <select id="ambiente" class="form-input" required>
+                        <option value="">-- Escolha um espaço --</option>
+                        <option value="Lab Informática 1">Lab Informática 1</option>
+                        <option value="Lab Informática 2">Lab Informática 2</option>
+                        <option value="Auditório Principal">Auditório Principal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="data">Data da Missão:</label>
+                    <input type="date" id="data" class="form-input" required>
+                </div>
+                <button type="submit" class="btn-submit">Confirmar Reserva (Start!)</button>
+            </form>
+        </section>
+
+        <!-- MUNDO 3: HISTÓRICO / CRONOGRAMA -->
+        <section id="stage-cronograma" class="game-stage">
+            <h3 class="stage-title"><i class="fa-solid fa-floppy-disk"></i> Reservas Ativas (Progresso Salvo)</h3>
+            <div id="lista-reserva-container">
+                <!-- Injetado dinamicamente via JS -->
             </div>
-        </div>
+        </section>
+
     </main>
 
-    <footer class="footer">
-        <p>&copy; 2026 LabReserve &bull; Desenvolvido por Ingrid | Lab Prog III.</p>
-    </footer>
-
-    <!-- LOGICA SCRIPT -->
+    <!-- ENGENHARIA DE SCRIPT (VANILLA JAVASCRIPT) -->
     <script>
-        function alternarAba(idAba, botaoClicado) {
-            document.querySelectorAll('.tab-content').forEach(aba => aba.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        // Array global que simula o nosso banco de dados em memória temporária
+        let bancoReservas = [];
 
-            document.getElementById(idAba).classList.add('active');
-            botaoClicado.classList.add('active');
+        // 1. CONTROLADOR DE ABAS (Arquitetura SPA)
+        function switchStage(stageName) {
+            // Remove a classe ativa de todos os botões e palcos
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.game-stage').forEach(stage => stage.classList.remove('active'));
+
+            // Adiciona classe ativa no alvo correto
+            event.currentTarget.classList.add('active');
+            document.getElementById(`stage-${stageName}`).classList.add('active');
         }
 
-        function obterReservas() {
-            const reservas = localStorage.getItem('reservas_escolares_premium');
-            return reservas ? JSON.parse(reservas) : [];
+        // 2. CICLO DE VIDA: Inicialização da Aplicação (Load Game)
+        window.onload = function() {
+            // Tenta recuperar os dados do localStorage do navegador
+            const dadosLocais = localStorage.getItem('mario_reserves_db');
+            
+            if (dadosLocais) {
+                // Converte a string de texto JSON de volta para Array de objetos
+                bancoReservas = JSON.parse(dadosLocais);
+            }
+            
+            // Renderiza e atualiza os elementos na tela
+            renderizarCronograma();
+            atualizarHUD();
+        };
+
+        // 3. ATUALIZAR HUD (Contador superior de reservas do jogo)
+        function atualizarHUD() {
+            const total = bancoReservas.length;
+            // Formata com zero à esquerda igual em placar de fliperama
+            document.getElementById('hud-count').innerText = `x ${total < 10 ? '0' + total : total}`;
         }
 
-        function salvarReserva(novaReserva) {
-            const reservas = obterReservas();
-            reservas.push(novaReserva);
-            localStorage.setItem('reservas_escolares_premium', JSON.stringify(reservas));
+        // 4. PERSISTÊNCIA: Ação de Cadastrar uma Nova Reserva
+        function salvarReserva(event) {
+            event.preventDefault(); // Impede o recarregamento nativo da página
+
+            // Captura de Inputs
+            const professorInput = document.getElementById('professor').value;
+            const ambienteInput = document.getElementById('ambiente').value;
+            const dataInput = document.getElementById('data').value;
+
+            // Tratamento e Formatação da Data (Converte AAAA-MM-DD para DD/MM/AAAA)
+            const partesData = dataInput.split('-');
+            const dataFormatadaBr = `${partesData[2]}/${partesData[1]}/${partesData[0]}`;
+
+            // Engenharia da ID Única usando Carimbo de Milissegundos (Date.now())
+            const novaReserva = {
+                id: Date.now(),
+                professor: professorInput,
+                ambiente: ambienteInput,
+                data: dataFormatadaBr
+            };
+
+            // Adiciona no início do array local
+            bancoReservas.unshift(novaReserva);
+
+            // Grava os dados no banco do navegador como String JSON
+            localStorage.setItem('mario_reserves_db', JSON.stringify(bancoReservas));
+
+            // Limpa o formulário e atualiza a interface
+            document.getElementById('form-reserva').reset();
+            renderizarCronograma();
+            atualizarHUD();
+
+            // Envia o usuário direto para a tela de listagem de forma automática
+            const botoes = document.querySelectorAll('.tab-button');
+            botoes[2].click(); 
         }
 
-        function excluirReserva(id) {
-            let reservas = obterReservas();
-            reservas = reservas.filter(r => r.id !== id);
-            localStorage.setItem('reservas_escolares_premium', JSON.stringify(reservas));
-        }
+        // 5. MANIPULAÇÃO DINÂMICA DO DOM: Renderizar os cards na tela
+        function renderizarCronograma() {
+            const container = document.getElementById('lista-reserva-container');
+            container.innerHTML = ''; // Reseta o container
 
-        function validarFormulario(dados) {
-            let valido = true;
-            document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
-
-            if (!dados.nome.trim() || dados.nome.length < 3) {
-                document.getElementById('erro-nome').textContent = 'Por favor, insira o nome completo do docente.';
-                valido = false;
-            }
-            if (!dados.sala) {
-                document.getElementById('erro-sala').textContent = 'Defina qual ambiente deseja reservar.';
-                valido = false;
-            }
-            if (!dados.data) {
-                document.getElementById('erro-data').textContent = 'Insira a data do evento.';
-                valido = false;
-            }
-            if (!dados.inicio) {
-                document.getElementById('erro-inicio').textContent = 'Determine a hora de início.';
-                valido = false;
-            }
-            if (!dados.fim) {
-                document.getElementById('erro-fim').textContent = 'Determine a hora de término.';
-                valido = false;
-            }
-            if (dados.inicio && dados.fim && dados.inicio >= dados.fim) {
-                document.getElementById('erro-fim').textContent = 'A hora de término deve ser após o início.';
-                valido = false;
-            }
-
-            if (valido) {
-                const reservasExistentes = obterReservas();
-                const conflito = reservasExistentes.some(res => {
-                    return res.sala === dados.sala && 
-                           res.data === dados.data && 
-                           ((dados.inicio >= res.inicio && dados.inicio < res.fim) || 
-                            (dados.fim > res.inicio && dados.fim <= res.fim));
-                });
-
-                if (conflito) {
-                    document.getElementById('erro-sala').textContent = 'Conflito! Este espaço já está ocupado neste intervalo de tempo.';
-                    valido = false;
-                }
-            }
-            return valido;
-        }
-
-        function atualizarListaTela() {
-            const lista = document.getElementById('lista-reservas');
-            if (!lista) return;
-
-            lista.innerHTML = '';
-            const reservas = obterReservas();
-
-            if (reservas.length === 0) {
-                lista.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 40px; background: var(--card-bg); border-radius: var(--radius-md); border: 1px dashed var(--border);">Nenhum agendamento ativo encontrado.</div>';
+            if (bancoReservas.length === 0) {
+                container.innerHTML = '<div class="empty-message">Nenhum progresso salvo. O mapa de agendamentos está livre!</div>';
                 return;
             }
 
-            reservas.forEach(res => {
-                const item = document.createElement('div');
-                item.className = 'reserva-item';
-                
-                let icone = 'fa-desktop';
-                if(res.sala === 'Laboratório de Informática 2') icone = 'fa-laptop';
-                if(res.sala === 'Auditório Escolar') icone = 'fa-chalkboard-user';
-
-                item.innerHTML = `
-                    <div class="reserva-info">
-                        <h4><i class="fa-solid ${icone}" style="color: var(--primary);"></i> ${res.sala}</h4>
-                        <p>
-                            <span><i class="fa-regular fa-calendar"></i> ${res.data.split('-').reverse().join('/')}</span>
-                            <span><i class="fa-regular fa-clock"></i> ${res.inicio} - ${res.fim}</span>
-                        </p>
-                        <p style="font-size: 0.85rem;"><i class="fa-regular fa-user"></i> Prof: ${res.nome}</p>
+            // Loop para injeção limpa de estruturas de cards
+            bancoReservas.forEach(reserva => {
+                const cardHtml = `
+                    <div class="reserva-item">
+                        <div class="reserva-info">
+                            <h5>${reserva.professor}</h5>
+                            <p>Destino: <span>${reserva.ambiente}</span> em <strong>${reserva.data}</strong></p>
+                        </div>
+                        <button class="btn-delete" onclick="deletarReserva(${reserva.id})">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
                     </div>
-                    <button class="btn-delete" onclick="deletarAgendamento('${res.id}')">
-                        <i class="fa-solid fa-trash-can"></i>
-                    </button>
                 `;
-                lista.appendChild(item);
+                container.innerHTML += cardHtml;
             });
         }
 
-        function deletarAgendamento(id) {
-            if (confirm("Deseja cancelar permanentemente este agendamento?")) {
-                excluirReserva(id);
-                atualizarListaTela();
-            }
+        // 6. FILTRO DE EXCLUSÃO DE ITENS
+        function deletarReserva(idAlvo) {
+            // Filtra o array, mantendo apenas itens diferentes da ID selecionada
+            bancoReservas = bancoReservas.filter(reserva => reserva.id !== idAlvo);
+
+            // Atualiza o localStorage com o novo array filtrado
+            localStorage.setItem('mario_reserves_db', JSON.stringify(bancoReservas));
+
+            // Atualiza a tela imediatamente sem refresh
+            renderizarCronograma();
+            atualizarHUD();
         }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            atualizarListaTela();
-
-            document.getElementById('form-reserva').addEventListener('submit', (e) => {
-                e.preventDefault();
-
-                const dados = {
-                    id: Date.now().toString(),
-                    nome: document.getElementById('nome').value,
-                    sala: document.getElementById('sala').value,
-                    data: document.getElementById('data').value,
-                    inicio: document.getElementById('inicio').value,
-                    fim: document.getElementById('fim').value
-                };
-
-                if (validarFormulario(dados)) {
-                    salvarReserva(dados);
-                    document.getElementById('form-reserva').reset();
-                    atualizarListaTela();
-                    
-                    alert('Espaço reservado com sucesso!');
-                    alternarAba('aba-cronograma', document.querySelectorAll('.tab-btn')[2]);
-                }
-            });
-
-            // Lógica Avançada Dark Mode
-            const btnDark = document.getElementById('dark-mode-toggle');
-            const iconeDark = btnDark.querySelector('i');
-            const temaSalvo = localStorage.getItem('tema_premium') || 'light';
-            
-            document.documentElement.setAttribute('data-theme', temaSalvo);
-            iconeDark.className = temaSalvo === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-
-            btnDark.addEventListener('click', () => {
-                const atual = document.documentElement.getAttribute('data-theme');
-                const novo = atual === 'dark' ? 'light' : 'dark';
-                document.documentElement.setAttribute('data-theme', novo);
-                localStorage.setItem('tema_premium', novo);
-                iconeDark.className = novo === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-            });
-        });
     </script>
 </body>
 </html>
